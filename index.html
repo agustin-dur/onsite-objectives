@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OnSite Insights — Objectives (next 2 months)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a2e3a;
+    --ink-soft: #4a5862;
+    --muted: #5a6b75;
+    --label: #8a96a3;
+    --line: #dde4e8;
+    --teal: #0d8a9a;
+    --teal-50: #eaf6f8;
+    --teal-blob: #e0f3f5;
+    --bg: #e8ecef;
+    --card-radius: 6px;
+    --shadow: 0 12px 40px rgba(10, 46, 58, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ============ Deck container ============ */
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .slides-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s cubic-bezier(0.65, 0.05, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* ============ Slide ============ */
+  .slide {
+    flex: 0 0 100%;
+    height: 100%;
+    background: #ffffff;
+    padding: clamp(36px, 5vw, 88px) clamp(36px, 6vw, 110px) clamp(36px, 5vw, 80px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: -10vw;
+    right: -10vw;
+    width: 30vw;
+    height: 30vw;
+    min-width: 320px;
+    min-height: 320px;
+    background: var(--teal-blob);
+    border-radius: 50%;
+    z-index: 0;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .slide > * { position: relative; z-index: 1; }
+
+  .eyebrow {
+    font-size: clamp(11px, 0.9vw, 16px);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--label);
+    text-transform: uppercase;
+    margin-bottom: clamp(14px, 1.6vw, 26px);
+  }
+
+  .title {
+    font-size: clamp(30px, 3.5vw, 60px);
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+    margin-bottom: clamp(14px, 1.6vw, 28px);
+    max-width: 80%;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--line);
+    margin-bottom: clamp(14px, 1.7vw, 30px);
+  }
+
+  .why {
+    font-size: clamp(14px, 1.2vw, 21px);
+    font-weight: 400;
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 80%;
+    margin-bottom: clamp(20px, 2.5vw, 44px);
+  }
+
+  /* ============ Epics grid ============ */
+  .epics {
+    display: grid;
+    gap: clamp(14px, 1.4vw, 24px);
+    flex: 1;
+    min-height: 0;
+  }
+
+  .epics.grid-4 {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .epics.grid-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .epics.grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .epic {
+    background: var(--teal-50);
+    border-left: 5px solid var(--teal);
+    padding: clamp(18px, 2vw, 34px) clamp(20px, 2.1vw, 36px) clamp(16px, 1.8vw, 30px);
+    border-radius: var(--card-radius);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .epic:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(13, 138, 154, 0.12);
+  }
+
+  .epic-number {
+    font-size: clamp(22px, 2.2vw, 38px);
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: clamp(8px, 1vw, 16px);
+    line-height: 1;
+  }
+
+  .epic-title {
+    font-size: clamp(18px, 1.7vw, 30px);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: clamp(8px, 1vw, 16px);
+    line-height: 1.2;
+  }
+
+  .epic-desc {
+    font-size: clamp(13px, 1.15vw, 20px);
+    font-weight: 400;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* ============ Expandable epic (#3) ============ */
+  .epic.is-expandable { cursor: pointer; }
+
+  .epic.is-expandable .epic-title::after {
+    content: "↗";
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 0.75em;
+    color: var(--teal);
+    transition: transform 0.2s ease;
+  }
+
+  .epic.is-expandable:hover .epic-title::after {
+    transform: translate(2px, -2px);
+  }
+
+  .epic-hint {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: clamp(11px, 0.85vw, 13px);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  /* ============ Details overlay (within slide 1) ============ */
+  .details-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 46, 58, 0.42);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(20px, 3vw, 60px);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .details-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .details-panel {
+    background: #ffffff;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 1500px;
+    max-height: 100%;
+    box-shadow: 0 24px 60px rgba(10, 46, 58, 0.25);
+    padding: clamp(24px, 2.6vw, 48px) clamp(28px, 3vw, 56px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transform: translateY(16px) scale(0.98);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    overflow: hidden;
+  }
+
+  .details-overlay.open .details-panel {
+    transform: translateY(0) scale(1);
+  }
+
+  .details-eyebrow {
+    font-size: clamp(10px, 0.75vw, 13px);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .details-title {
+    font-size: clamp(20px, 1.9vw, 32px);
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    margin-bottom: clamp(14px, 1.5vw, 22px);
+    max-width: 90%;
+  }
+
+  .details-close {
+    position: absolute;
+    top: clamp(14px, 1.4vw, 20px);
+    right: clamp(14px, 1.4vw, 20px);
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+
+  .details-close:hover {
+    background: var(--teal-50);
+    transform: rotate(90deg);
+  }
+
+  .details-close svg { width: 14px; height: 14px; }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: clamp(16px, 1.6vw, 28px);
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .details-col {
+    background: #f6fafb;
+    border-top: 3px solid var(--teal);
+    border-radius: 6px;
+    padding: clamp(16px, 1.6vw, 26px);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .details-col[data-kind="experience"] { border-top-color: #d99a3c; }
+  .details-col[data-kind="bugs"] { border-top-color: #c25a5a; }
+
+  .details-col-label {
+    font-size: clamp(10px, 0.78vw, 13px);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--label);
+    margin-bottom: clamp(10px, 1vw, 16px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .details-col-label::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+  }
+
+  .details-col[data-kind="experience"] .details-col-label::before { background: #d99a3c; }
+  .details-col[data-kind="bugs"] .details-col-label::before { background: #c25a5a; }
+
+  .details-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 0.9vw, 14px);
+  }
+
+  .details-list li {
+    font-size: clamp(13px, 1.05vw, 17px);
+    line-height: 1.5;
+    color: var(--ink-soft);
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .details-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0.55;
+  }
+
+  .details-col[data-kind="experience"] .details-list li::before { background: #d99a3c; }
+  .details-col[data-kind="bugs"] .details-list li::before { background: #c25a5a; }
+
+  @media (max-width: 900px) {
+    .details-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ============ Navigation chrome ============ */
+  .deck-nav {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 18px;
+    box-shadow: var(--shadow);
+    z-index: 100;
+    user-select: none;
+  }
+
+  .nav-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+
+  .nav-btn:hover {
+    background: var(--teal-50);
+  }
+
+  .nav-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  .nav-btn svg { width: 16px; height: 16px; }
+
+  .dots {
+    display: flex;
+    gap: 8px;
+    padding: 0 4px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #cdd6dc;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .dot:hover { background: #9eaeb6; }
+
+  .dot.active {
+    background: var(--teal);
+    transform: scale(1.25);
+  }
+
+  .counter {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--label);
+    letter-spacing: 0.04em;
+    min-width: 38px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hint {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--label);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    opacity: 0.85;
+    transition: opacity 0.4s ease;
+  }
+
+  .hint kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    margin: 0 2px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 11px;
+    color: var(--ink);
+  }
+
+  .hint.faded { opacity: 0; pointer-events: none; }
+
+  /* ============ Mobile ============ */
+  @media (max-width: 720px) {
+    .epics.grid-3,
+    .epics.grid-4 {
+      grid-template-columns: 1fr;
+      grid-template-rows: none;
+      overflow-y: auto;
+    }
+    .title, .why { max-width: 100%; }
+    .hint { display: none; }
+  }
+
+  /* ============ Print fallback ============ */
+  @media print {
+    html, body { overflow: visible; height: auto; }
+    .deck-nav, .hint { display: none; }
+    .slides-track {
+      display: block;
+      transform: none !important;
+      transition: none;
+    }
+    .slide {
+      width: 100%;
+      height: 100vh;
+      page-break-after: always;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck">
+  <div class="slides-track" id="track">
+
+    <!-- ============ SLIDE 1 — OBJECTIVE A ============ -->
+    <section class="slide" data-slide="1">
+      <div class="eyebrow">Strategic Objective A &nbsp;·&nbsp; Next 2 months</div>
+      <h1 class="title">A supervisor can run a pilot autonomously.</h1>
+      <div class="divider"></div>
+      <p class="why">
+        The faster a supervisor can go from onboarding to first pilot — without hand-holding — the faster we prove the product works at scale.
+        Every pilot that requires support is a pilot that can't be replicated.
+      </p>
+
+      <div class="epics grid-4">
+        <div class="epic">
+          <div class="epic-number">1</div>
+          <div class="epic-title">Guided site setup</div>
+          <div class="epic-desc">A new supervisor can configure a site, layers, and audio points from scratch — without needing to ask what any term or field means.</div>
+        </div>
+        <div class="epic">
+          <div class="epic-number">2</div>
+          <div class="epic-title">Readable evidence</div>
+          <div class="epic-desc">After a pilot shift, a supervisor can open the envelopes and understand what happened in the field — without anyone translating the data.</div>
+        </div>
+        <div class="epic is-expandable" id="epic-stable-sdk" tabindex="0" role="button" aria-expanded="false" aria-controls="details-pilot">
+          <div class="epic-number">3</div>
+          <div class="epic-title">Stable SDK</div>
+          <div class="epic-desc">The SDK does not break during a real pilot. Known bugs are closed before field deployment.</div>
+          <div class="epic-hint">Click for pilot readiness checklist →</div>
+        </div>
+        <div class="epic">
+          <div class="epic-number">4</div>
+          <div class="epic-title">Create companies</div>
+          <div class="epic-desc">Give the Company Admin the ability to create their own company in the CMS — no manual provisioning needed.</div>
+        </div>
+      </div>
+
+      <!-- Details overlay for Stable SDK / pilot readiness -->
+      <div class="details-overlay" id="details-pilot" role="dialog" aria-modal="true" aria-labelledby="details-pilot-title">
+        <div class="details-panel">
+          <button class="details-close" id="details-close" aria-label="Close details">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+          </button>
+
+          <div class="details-eyebrow">Critical for running pilots</div>
+          <h2 class="details-title" id="details-pilot-title">What we need to lock down before going to the field</h2>
+
+          <div class="details-grid">
+            <div class="details-col" data-kind="setup">
+              <div class="details-col-label">Setup</div>
+              <ul class="details-list">
+                <li>Create companies for Company Admin.</li>
+                <li>Manage how we'll give more than one company SDK access at the same time.</li>
+                <li>Define how users will download the SDK — today it's only on TestFlight / App Tester.</li>
+              </ul>
+            </div>
+
+            <div class="details-col" data-kind="experience">
+              <div class="details-col-label">Experience</div>
+              <ul class="details-list">
+                <li>Onboarding: how does the worker know where to go? Today there's no map or initial indication.</li>
+                <li>Each detection (BLE or GPS) creates a new record — the screen gets crowded with reproductions, and End of Shift fills up with instructions.</li>
+                <li>BT and GPS permissions: SDK use should be blocked until the user grants them.</li>
+              </ul>
+            </div>
+
+            <div class="details-col" data-kind="bugs">
+              <div class="details-col-label">Bugs</div>
+              <ul class="details-list">
+                <li>System is not filtering by selected layers. Layers change without user input.</li>
+                <li>Menu (profile) button disappears randomly.</li>
+                <li>Search bar is insensitive.</li>
+                <li>Signing options don't surface a clear error when the user hasn't selected a category and/or location.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 2 — OBJECTIVE B ============ -->
+    <section class="slide" data-slide="2">
+      <div class="eyebrow">Strategic Objective B &nbsp;·&nbsp; Next 2 months</div>
+      <h1 class="title">A worker can communicate with their supervisor directly from the field.</h1>
+      <div class="divider"></div>
+      <p class="why">
+        Today, when a worker doesn't understand an instruction, hits a blocker, or needs clarification, there is no in-product way to communicate it.
+        They fall back to WhatsApp or verbal communication — exactly the problem OnSite Insights is meant to solve. Most major competitors already have this.
+      </p>
+
+      <div class="epics grid-3">
+        <div class="epic">
+          <div class="epic-number">1</div>
+          <div class="epic-title">Help request from the field</div>
+          <div class="epic-desc">A worker can flag an instruction as unclear or blocked directly from the SDK. The supervisor sees the alert in the CMS in real time.</div>
+        </div>
+        <div class="epic">
+          <div class="epic-number">2</div>
+          <div class="epic-title">Richer instruction formats</div>
+          <div class="epic-desc">A supervisor can attach supporting material to an instruction — a photo, a PDF, a reference document — so workers have everything they need to execute it correctly.</div>
+        </div>
+        <div class="epic">
+          <div class="epic-number">3</div>
+          <div class="epic-title">Two-way messaging</div>
+          <div class="epic-desc">A supervisor can message a worker or category of workers from the CMS. A worker can reply with free-text or a voice message from the SDK. All threads stay in context.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SLIDE 3 — OBJECTIVE C ============ -->
+    <section class="slide" data-slide="3">
+      <div class="eyebrow">Strategic Objective C &nbsp;·&nbsp; Next 2 months</div>
+      <h1 class="title">A supervisor can upload other floor plan formats and place instructions on them.</h1>
+      <div class="divider"></div>
+      <p class="why">
+        Today, the only supported format is GeoJSON — a technical format that no construction professional uses or recognizes.
+        This blocks every supervisor who has a PDF, image, or CAD export of their floor plan. The map is the foundation of the entire instruction setup flow.
+      </p>
+
+      <div class="epics grid-2">
+        <div class="epic">
+          <div class="epic-number">1</div>
+          <div class="epic-title">Image-based floor plan upload</div>
+          <div class="epic-desc">A supervisor can upload a JPG, PNG, or PDF as a floor plan. Audio points are placed manually on the image using BLE as the trigger type. GPS is not available in this mode.</div>
+        </div>
+        <div class="epic">
+          <div class="epic-number">2</div>
+          <div class="epic-title">Multi-format support</div>
+          <div class="epic-desc">Support for additional common construction formats: DWG, DXF, or IFC exports. BLE-only trigger applies. Covers the formats supervisors already work with daily.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Top hint -->
+  <div class="hint" id="hint">
+    Use <kbd>←</kbd> <kbd>→</kbd> to navigate
+  </div>
+
+  <!-- Bottom nav -->
+  <nav class="deck-nav" aria-label="Slide navigation">
+    <button class="nav-btn" id="prev" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </button>
+    <div class="dots" id="dots"></div>
+    <span class="counter" id="counter">1 / 3</span>
+    <button class="nav-btn" id="next" aria-label="Next slide">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+    </button>
+  </nav>
+</div>
+
+<script>
+  (function () {
+    const track = document.getElementById('track');
+    const slides = track.querySelectorAll('.slide');
+    const total = slides.length;
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const counter = document.getElementById('counter');
+    const dotsContainer = document.getElementById('dots');
+    const hint = document.getElementById('hint');
+
+    let current = 0;
+
+    // Build dots
+    for (let i = 0; i < total; i++) {
+      const d = document.createElement('button');
+      d.className = 'dot';
+      d.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+      d.addEventListener('click', () => go(i));
+      dotsContainer.appendChild(d);
+    }
+    const dots = dotsContainer.querySelectorAll('.dot');
+
+    function go(idx) {
+      current = Math.max(0, Math.min(total - 1, idx));
+      track.style.transform = 'translateX(-' + (current * 100) + '%)';
+      counter.textContent = (current + 1) + ' / ' + total;
+      dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === total - 1;
+      // Sync URL hash without scrolling
+      history.replaceState(null, '', '#' + (current + 1));
+    }
+
+    function next() { go(current + 1); }
+    function prev() { go(current - 1); }
+
+    prevBtn.addEventListener('click', prev);
+    nextBtn.addEventListener('click', next);
+
+    // ============ Details overlay (slide 1, epic #3) ============
+    const trigger = document.getElementById('epic-stable-sdk');
+    const overlay = document.getElementById('details-pilot');
+    const closeBtn = document.getElementById('details-close');
+
+    function openDetails() {
+      overlay.classList.add('open');
+      trigger.setAttribute('aria-expanded', 'true');
+      closeBtn.focus();
+    }
+    function closeDetails() {
+      overlay.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus();
+    }
+    function detailsOpen() { return overlay.classList.contains('open'); }
+
+    trigger.addEventListener('click', openDetails);
+    trigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetails(); }
+    });
+    closeBtn.addEventListener('click', closeDetails);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) closeDetails();
+    });
+
+    // Keyboard
+    document.addEventListener('keydown', (e) => {
+      // ESC always closes the panel if it's open
+      if (e.key === 'Escape' && detailsOpen()) { e.preventDefault(); closeDetails(); return; }
+      // Don't navigate slides while the details panel is open
+      if (detailsOpen()) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prev(); }
+      else if (e.key === 'Home') { e.preventDefault(); go(0); }
+      else if (e.key === 'End') { e.preventDefault(); go(total - 1); }
+    });
+
+    // Basic touch swipe
+    let touchStartX = null;
+    track.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+      touchStartX = null;
+    });
+
+    // Initialize from hash
+    const initial = parseInt((location.hash || '').replace('#', ''), 10);
+    go(Number.isFinite(initial) && initial >= 1 ? initial - 1 : 0);
+
+    // Fade hint after 4s
+    setTimeout(() => hint.classList.add('faded'), 4000);
+  })();
+</script>
+
+</body>
+</html>
